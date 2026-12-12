@@ -215,6 +215,7 @@ const DailyExpensesPage = () => {
           onChange={(d) => d && setSelectedMonth(d)}
           format="MM/YYYY"
           allowClear={false}
+          inputReadOnly
           style={{
             borderRadius: 10,
             background: 'rgba(255,255,255,0.15)',
@@ -246,6 +247,7 @@ const DailyExpensesPage = () => {
             format="DD/MM/YYYY"
             size="small"
             allowClear={false}
+            inputReadOnly
             style={{ width: 125 }}
           />
         </div>
@@ -562,7 +564,7 @@ const DailyExpensesPage = () => {
       >
         <Form form={editForm} layout="vertical" style={{ marginTop: 12 }}>
           <Form.Item name="date" label="Ngày chi" rules={[{ required: true, message: 'Vui lòng chọn ngày' }]}>
-            <DatePicker format="DD/MM/YYYY" style={{ width: '100%' }} />
+            <DatePicker format="DD/MM/YYYY" inputReadOnly style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="category" label="Danh mục" rules={[{ required: true }]}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

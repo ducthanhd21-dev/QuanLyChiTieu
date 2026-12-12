@@ -577,6 +577,7 @@ const BillsPage = () => {
                 placeholder="Tháng"
                 style={{ flex: 1 }}
                 allowClear
+                inputReadOnly
               />
               <Select
                 placeholder="Trạng thái"
@@ -623,6 +624,7 @@ const BillsPage = () => {
               format="MM/YYYY"
               placeholder="Lọc theo tháng"
               allowClear
+              inputReadOnly
             />
             <Select
               placeholder="Danh mục"

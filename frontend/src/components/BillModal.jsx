@@ -152,6 +152,7 @@ const BillModal = ({ open, bill, defaultMonth, onClose, onSuccess }) => {
               style={{ width: '100%' }}
               format="DD/MM/YYYY"
               placeholder="Chọn ngày"
+              inputReadOnly
             />
           </Form.Item>
 

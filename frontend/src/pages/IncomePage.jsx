@@ -135,6 +135,7 @@ const IncomePage = () => {
             onChange={(val) => val && setSelectedMonth(val)}
             format="MM/YYYY"
             allowClear={false}
+            inputReadOnly
             style={{
               borderRadius: 10,
               background: 'rgba(255,255,255,0.15)',
@@ -322,6 +323,7 @@ const IncomePage = () => {
               style={{ width: '100%' }}
               format="DD/MM/YYYY"
               placeholder="Chọn ngày"
+              inputReadOnly
               disabledDate={(d) => d && d.isAfter(dayjs(), 'day')}
             />
           </Form.Item>

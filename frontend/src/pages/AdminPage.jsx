@@ -265,6 +265,7 @@ const AdminPage = () => {
             format="MM/YYYY"
             placeholder="Chọn tháng"
             allowClear={false}
+            inputReadOnly
             style={{ width: isMobile ? '100%' : 160 }}
           />
           <Button

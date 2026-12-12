@@ -228,6 +228,7 @@ const StatisticsPage = () => {
           format="MM/YYYY"
           placeholder="Chọn tháng"
           allowClear={false}
+          inputReadOnly
           style={{
             borderRadius: 10,
             background: 'rgba(255,255,255,0.15)',

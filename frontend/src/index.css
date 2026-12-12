@@ -653,6 +653,35 @@ body {
   }
 }
 
+/* ---- DatePicker Mobile Alignment & ReadOnly Input ---- */
+.ant-picker-input > input[readonly] {
+  caret-color: transparent !important;
+  cursor: pointer !important;
+}
+
+@media (max-width: 767px) {
+  .ant-picker-dropdown {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+  .ant-picker-dropdown .ant-picker-panel-container {
+    max-width: calc(100vw - 24px) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+  }
+  .ant-picker-dropdown .ant-picker-date-panel,
+  .ant-picker-dropdown .ant-picker-month-panel,
+  .ant-picker-dropdown .ant-picker-year-panel,
+  .ant-picker-dropdown .ant-picker-decade-panel {
+    width: min(320px, calc(100vw - 24px)) !important;
+  }
+  .ant-picker-dropdown .ant-picker-content {
+    width: 100% !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auth-card {
     animation: none !important;
