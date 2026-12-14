@@ -25,7 +25,16 @@ const IncomePage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState(null);
   const [form] = Form.useForm();
+  const currentNote = Form.useWatch('note', form);
   const [submitting, setSubmitting] = useState(false);
+
+  const monthNotes = Array.from(
+    new Set(
+      entries
+        .map((e) => (e.note || '').trim())
+        .filter(Boolean)
+    )
+  );
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -346,7 +355,7 @@ const IncomePage = () => {
               addonAfter="VNĐ"
             />
           </Form.Item>
-          <Form.Item label="Ghi chú (tùy chọn)" name="note">
+          <Form.Item label="Ghi chú" name="note">
             <Input.TextArea
               rows={2}
               placeholder="VD: Lương part-time, freelance, bán hàng..."
@@ -354,6 +363,35 @@ const IncomePage = () => {
               showCount
             />
           </Form.Item>
+          {!editingEntry && monthNotes.length > 0 && (
+            <div style={{ marginTop: -8, marginBottom: 8 }}>
+              <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 6 }}>
+                Chọn nhanh ghi chú tháng này:
+              </Text>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {monthNotes.map((note) => {
+                  const isSelected = (currentNote || '').trim() === note;
+                  return (
+                    <Tag
+                      key={note}
+                      color={isSelected ? 'green' : 'default'}
+                      onClick={() => form.setFieldValue('note', note)}
+                      style={{
+                        cursor: 'pointer',
+                        margin: 0,
+                        padding: '4px 10px',
+                        fontSize: 12,
+                        borderRadius: 16,
+                        userSelect: 'none',
+                      }}
+                    >
+                      {note}
+                    </Tag>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </Form>
       </Modal>
     </div>
